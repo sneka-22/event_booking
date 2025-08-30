@@ -1,0 +1,36 @@
+<div class="card-container my-background">
+<mat-card class="login-mat" >
+    <div class="login-form">
+        <h2 class="login-txt">Sign In</h2>
+        <form [formGroup]="loginForm" >
+
+          <mat-form-field >
+     <mat-label>Username</mat-label>
+    <input matInput  formControlName="Username" required>
+    @if(loginForm.get('Username')?.hasError('required')){
+    <mat-error >
+    Username is required
+  </mat-error>
+}
+  </mat-form-field> 
+  <mat-form-field >
+      <mat-label>Password</mat-label>
+    <input   [type]="hide ? 'password' : 'text'" matInput formControlName="Password" required >
+    <button mat-icon-button matSuffix (click)="hide = !hide" type="button">
+    <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon></button>
+        @if(loginForm.get('Password')?.hasError('required')){
+    <mat-error >
+    Password is required
+  </mat-error>
+}
+ </mat-form-field>
+ <h5 ><span><a routerLink="/forgot-password" class="signupLink">Forgot Your Password?</a></span></h5>
+ <div class="button-wrapper">
+          <button mat-raised-button class="login-btn" type="submit" (click)="OnLogin()">Login</button>
+        </div>
+  </form>
+  <h4>New User?
+  <span><a routerLink="/signup" class="signupLink">signup</a></span></h4>
+  </div>
+ </mat-card>
+ </div>

@@ -1,0 +1,18 @@
+
+<mat-card class="header-card " >
+  <mat-toolbar class="header-layout">
+  <div>Event Booking App</div>
+  <div class="flex-row">
+    <a routerLink="/events" class="box">Events</a>
+    @if(!isLoggedIn) {
+      <a  routerLink="/login"class="login" mat-flat-button>Login</a>
+    }
+    @else{
+      <a routerLink="/my-booking" class="box">My Bookings</a>
+      <mat-card class="profile-avatar">
+        <p>{{isLoggedIn}}</p>
+      </mat-card>
+    }
+  </div>
+</mat-toolbar>
+</mat-card>

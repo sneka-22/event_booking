@@ -1,0 +1,12 @@
+<mat-card style="padding-left: 20px; height:50%" >
+    <p style="font-weight: bolder; font-size: x-large;margin-bottom:10px" >Create Event</p>
+    <p style=" font-size:larger;margin-top: 0px;;margin-bottom:50px">You can add your events here</p>
+<mat-card>
+    <form [formGroup]="eventForm"class="eventForm" >
+<mat-form-field>
+    <mat-label>EventName</mat-label>
+    <input matInput formControlName="eventName" >
+</mat-form-field>
+    </form>
+</mat-card>
+</mat-card>

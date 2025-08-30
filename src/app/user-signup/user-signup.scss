@@ -1,0 +1,38 @@
+.card-container {
+  display: flex;
+  justify-content:end;  
+  align-items: center;      
+  // height: 100vh;
+  width: 100vw;            
+  box-sizing: border-box;
+   overflow: hidden; 
+   padding: 58px 200px;
+}
+.card-class{
+width: 100%;
+  max-width: 500px;
+  padding: 20px;
+    box-sizing: border-box;
+  border-radius: 10px;
+}
+.signupForm{
+    display: flex;
+  flex-direction: column;
+    align-items: center;
+  justify-content: center;  
+}
+mat-form-field {
+    border-color:aliceblue;
+    width: 100%; 
+}
+.signup-button{
+    background-color: #2b527c;
+    color:white
+}
+.signup-background {
+  background-image: url('../../assets/signup-bg.jpg');
+  background-size: cover;       
+  background-repeat: no-repeat;
+  background-position: center center;
+  // height: 100vh;                 
+}

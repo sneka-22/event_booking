@@ -1,0 +1,67 @@
+<section class="card-container signup-background">
+    <mat-card class="card-class">
+        <div>
+            <h2 style="text-align: center;">Signup Here</h2>
+        </div>
+        <form [formGroup]="signupForm" class="signupForm">
+            <mat-form-field>
+                <mat-label>Username</mat-label>
+                <input matInput formControlName="userName" required>
+                @if(signupForm.get('userName')?.hasError('required')){
+                <mat-error>
+                    Username is required
+                </mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Email</mat-label>
+                <input matInput formControlName="email" required>
+                   @if(signupForm.get('email')?.hasError('required')){
+                <mat-error>
+                    Email is required
+                </mat-error>
+                }
+                @else if(signupForm.get('email')?.hasError('email')){
+                       <mat-error>
+                   Enter Valid Email
+                </mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field>
+                   <mat-label>Phone Number</mat-label>
+                <input matInput formControlName="phone" >
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label>Password</mat-label>
+                <input [type]="hide ? 'password' : 'text'" matInput formControlName="password" required>
+                <button mat-icon-button matSuffix (click)="hide = !hide" type="button">
+                    <mat-icon>{{hide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </button>
+                   @if(signupForm.get('password')?.hasError('required')){
+                <mat-error>
+                    Password is required
+                </mat-error>
+                }
+            </mat-form-field>
+            <mat-form-field>
+                <mat-label> Confirm Password</mat-label>
+                <input [type]="Confirmhide ? 'password' : 'text'" matInput formControlName="confirmPassword" required>
+                <button mat-icon-button matSuffix (click)="Confirmhide = !Confirmhide" type="button">
+                    <mat-icon>{{Confirmhide ? 'visibility_off' : 'visibility'}}</mat-icon>
+                </button>
+
+                   @if(signupForm.get('confirmPassword')?.hasError('required')){
+                <mat-error>
+                    confirmPassword is required
+                </mat-error>
+                }
+                   @else if(signupForm.get('confirmPassword')?.hasError('passwordMismatch')){
+                <mat-error>
+                   Passwords do not match
+                </mat-error>
+                }
+            </mat-form-field>
+            <button mat-raised-button class="signup-button">Create Account</button>
+        </form>
+    </mat-card>
+</section>
